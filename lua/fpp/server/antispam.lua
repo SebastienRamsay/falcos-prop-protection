@@ -2,6 +2,9 @@ FPP = FPP or {}
 FPP.AntiSpam = FPP.AntiSpam or {}
 
 function FPP.AntiSpam.GhostFreeze(ent, phys)
+    local owner = ent:GetOwner()
+    if owner and owner.RRestart_DisableSpamProtect then return end
+    if ent.RRestart_DisableSpamProtect then return end
     ent:SetRenderMode(RENDERMODE_TRANSCOLOR)
     ent:DrawShadow(false)
     ent.FPPOldColor = ent.FPPOldColor or ent:GetColor()
